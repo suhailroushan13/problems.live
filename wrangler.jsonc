@@ -12,10 +12,9 @@
     // Self-reference service binding; must match the worker name.
     { "binding": "WORKER_SELF_REFERENCE", "service": "problems-live" }
   ],
-  // Incremental cache in KV (R2 is not enabled on this account; switch to the
-  // R2 incremental cache once it is).
-  "kv_namespaces": [
-    { "binding": "NEXT_INC_CACHE_KV", "id": "6b597ecf74c3470e91706c440e5ec0da" }
+  // Incremental (ISR / page) cache in R2.
+  "r2_buckets": [
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "problems-live-next-cache" }
   ],
   "d1_databases": [
     { "binding": "NEXT_TAG_CACHE_D1", "database_name": "problems-live-tag-cache", "database_id": "d5427294-b017-44a8-b145-67f553b0daa9" }
