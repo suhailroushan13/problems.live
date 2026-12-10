@@ -138,6 +138,14 @@ export default async function RootLayout({
           data-domain="problems.live"
           src="https://datafa.st/js/script.js"
         />
+        <Script
+          defer
+          src="https://metricfa.st/script.js"
+          data-website-id="mfid_UYUMlu6PRHFE7sngKqlEl"
+          data-domain="problems.live"
+          data-mode="cookie"
+          strategy="afterInteractive"
+        />
         {env.gaMeasurementId ? (
           <>
             <Script
