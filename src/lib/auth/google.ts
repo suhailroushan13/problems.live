@@ -11,7 +11,7 @@ const jwks = createRemoteJWKSet(
 );
 
 export function googleRedirectUri(): string {
-  return `${env.appUrl}/api/auth/callback/google`;
+  return `${env.authOrigin}/api/auth/callback/google`;
 }
 
 export function buildAuthorizationUrl(params: {

@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
   const user = await getCurrentUser();
   const identifier =
     user?.id ??
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    (request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()) ??
     "anonymous";
 
   const limit = await checkRateLimit("search", identifier);

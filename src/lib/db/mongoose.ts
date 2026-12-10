@@ -1,6 +1,7 @@
 import "server-only";
 import mongoose from "mongoose";
 import { env } from "@/lib/env";
+import { requestConnection } from "./request-scope";
 
 /**
  * Next.js dev server and serverless runtimes re-evaluate modules frequently.
@@ -28,6 +29,13 @@ mongoose.set("strictQuery", true);
 mongoose.set("autoIndex", process.env.NODE_ENV !== "production");
 
 export async function connectToDatabase(): Promise<typeof mongoose> {
+  // Cloudflare Workers: one connection per request (see ./request-scope).
+  const perRequest = requestConnection();
+  if (perRequest) {
+    await perRequest.asPromise();
+    return mongoose;
+  }
+
   if (cache.conn) return cache.conn;
 
   if (!cache.promise) {

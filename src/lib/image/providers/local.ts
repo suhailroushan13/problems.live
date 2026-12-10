@@ -22,6 +22,12 @@ export class LocalImageProvider implements ImageProvider {
   readonly name = "local";
 
   async upload({ file, folder, ownerId }: UploadInput): Promise<StoredImage> {
+    // Cloudflare Workers have no persistent disk: never write uploads there.
+    if (typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers") {
+      throw new Error(
+        "IMAGE_PROVIDER=local is not supported on Cloudflare Workers; use cloudinary."
+      );
+    }
     const extension = EXTENSION_BY_TYPE[file.type] ?? "bin";
     const dir = path.join(UPLOAD_ROOT, folder);
     await mkdir(dir, { recursive: true });

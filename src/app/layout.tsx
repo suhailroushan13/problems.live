@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Inter } from "next/font/google";
 import Script from "next/script";
-import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "@/components/ui/sonner";
 import { SoundEffects } from "@/components/ui/sound";
 import { SiteHeader } from "@/components/navigation/site-header";
@@ -131,7 +130,6 @@ export default async function RootLayout({
           <Toaster position="top-center" />
           <AuthErrorToast />
         </SoundEffects>
-        <Analytics />
         <Script
           strategy="afterInteractive"
           data-website-id="dfid_6rsKInmebGFZpSFynBB68"

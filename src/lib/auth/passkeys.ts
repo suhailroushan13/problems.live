@@ -5,7 +5,7 @@ export const PASSKEY_CHALLENGE_COOKIE = "pl_passkey_challenge";
 export const PASSKEY_CHALLENGE_MAX_AGE = 300;
 
 export function passkeyConfig() {
-  const origin = env.appUrl;
+  const origin = env.authOrigin;
   const hostname = new URL(origin).hostname;
   const rpID = hostname.replace(/^www\./, "");
   // The two production aliases share an RP ID. Explicitly allow only both

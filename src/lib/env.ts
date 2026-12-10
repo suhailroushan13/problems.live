@@ -42,10 +42,27 @@ export const env = {
   get appUrl() {
     const raw =
       process.env.NEXT_PUBLIC_APP_URL ||
-      (process.env.VERCEL_PROJECT_PRODUCTION_URL
-        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      // Vercel sets VERCEL_PROJECT_PRODUCTION_URL; other hosts (Cloudflare
+      // Workers) set PROJECT_PRODUCTION_URL explicitly.
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+      process.env.PROJECT_PRODUCTION_URL
+        ? `https://${
+            process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+            process.env.PROJECT_PRODUCTION_URL
+          }`
         : "") ||
       "http://localhost:3000";
+    return raw.replace(/\/$/, "");
+  },
+  /**
+   * Origin the auth flows run on: the Google OAuth redirect URI, the passkey
+   * RP ID / expected origin, post-login redirects and the auth cookie scope.
+   * Defaults to the canonical app URL; a non-canonical deployment (e.g. the
+   * Cloudflare workers.dev URL) sets AUTH_ORIGIN to its own origin so sign-in
+   * works there without changing the canonical URL used for links and SEO.
+   */
+  get authOrigin() {
+    const raw = process.env.AUTH_ORIGIN || this.appUrl;
     return raw.replace(/\/$/, "");
   },
   /**
@@ -57,7 +74,7 @@ export const env = {
    * localhost or a preview deployment) keeps today's host-only behaviour.
    */
   get cookieDomain(): string | undefined {
-    const hostname = new URL(this.appUrl).hostname.replace(/^www\./, "");
+    const hostname = new URL(this.authOrigin).hostname.replace(/^www\./, "");
     return hostname === "problems.live" ? `.${hostname}` : undefined;
   },
   get imageProvider() {

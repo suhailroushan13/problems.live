@@ -30,13 +30,13 @@ function constantTimeEquals(a: string, b: string): boolean {
 
 function failure(reason: string): NextResponse {
   return NextResponse.redirect(
-    `${env.appUrl}/?auth_error=${encodeURIComponent(reason)}`
+    `${env.authOrigin}/?auth_error=${encodeURIComponent(reason)}`
   );
 }
 
 function adminFailure(reason: string): NextResponse {
   return NextResponse.redirect(
-    `${env.appUrl}/suhail/login?error=${encodeURIComponent(reason)}`,
+    `${env.authOrigin}/suhail/login?error=${encodeURIComponent(reason)}`,
   );
 }
 
@@ -248,7 +248,7 @@ export async function GET(request: NextRequest) {
         : created
           ? `/onboard?next=${encodeURIComponent(destination)}`
           : destination;
-    const response = NextResponse.redirect(`${env.appUrl}${redirectTarget}`);
+    const response = NextResponse.redirect(`${env.authOrigin}${redirectTarget}`);
     response.cookies.set(SESSION_COOKIE, token, {
       httpOnly: true,
       secure: env.isProduction,

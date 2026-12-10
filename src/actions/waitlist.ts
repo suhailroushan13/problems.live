@@ -48,7 +48,7 @@ export async function joinWaitlist(raw: unknown): Promise<ActionResult> {
     }
 
     const headerList = await headers();
-    const identifier = headerList.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "anonymous";
+    const identifier = (headerList.get("cf-connecting-ip") ?? headerList.get("x-forwarded-for")?.split(",")[0]?.trim()) ?? "anonymous";
 
     try {
       await enforceRateLimit("waitlist:join", identifier);
