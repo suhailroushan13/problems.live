@@ -32,7 +32,7 @@
     // Origin the auth flows (Google OAuth redirect URI, passkey RP ID, auth
     // cookie scope) run on. Separate from NEXT_PUBLIC_APP_URL, which stays the
     // canonical production URL for links, SEO and emails.
-    "AUTH_ORIGIN": "https://problems-live.suhailroushan13.workers.dev"
+    "AUTH_ORIGIN": "https://problems.live"
   },
   "observability": { "enabled": true }
 }
